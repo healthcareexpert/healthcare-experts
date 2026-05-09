@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Experts — Réseau d'expertise santé</title>
+  <meta name="description" content="Un réseau de professionnels qui apportent leur expertise au secteur santé, connectés aux organisations qui ont besoin d'eux." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAFAF7;
+      --white: #FFFFFF;
+      --ink: #1A1A18;
+      --ink-secondary: #5A5A55;
+      --ink-tertiary: #9A9A92;
+      --border: rgba(26,26,24,0.12);
+      --border-hover: rgba(26,26,24,0.25);
+      --accent: #1A6B5A;
+      --accent-light: #E8F4F0;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAV */
+    nav {
+      border-bottom: 0.5px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(250,250,247,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: transparent;
+      color: var(--ink-tertiary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border-hover);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 20px;
+      max-width: 580px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border-hover);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      opacity: 0.88;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 64px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-bottom: 32px;
+    }
+
+    /* CONSTAT */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .problems-grid { grid-template-columns: 1fr; }
+      .paths-grid { grid-template-columns: 1fr; }
+    }
+
+    .problem-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 0.5px solid var(--border);
+    }
+
+    .problem-who {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .problem-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    /* PATHS */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .path-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .path-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .path-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .path-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .path-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .path-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* APPROCHE */
+    .mission-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      padding-left: 20px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .about-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+      max-width: 560px;
+    }
+
+    /* FORMULAIRE */
+    .form-section {
+      padding: 64px 0 80px;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 32px;
+    }
+
+    .tally-embed {
+      width: 100%;
+      border: none;
+      min-height: 320px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 24px 0;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .footer-geo {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">Healthcare<span>Experts</span></a>
+      <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('fr')" aria-label="Français">FR</button>
+        <button class="lang-btn" onclick="setLang('en')" aria-label="English">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" id="eyebrow">Réseau · Expertise · Santé</p>
+        <h1 class="hero-title" id="hero-title">L'expertise santé dont vous avez besoin <em>existe</em>. Nous la rendons accessible.</h1>
+        <p class="hero-sub" id="hero-sub">Un réseau de professionnels qui apportent leur expertise au secteur santé, connectés aux organisations qui ont besoin d'eux.</p>
+        <div class="cta-group">
+          <a href="#rejoindre" class="btn primary" id="cta-expert">Je propose mon expertise</a>
+          <a href="#rejoindre" class="btn" id="cta-buyer">Je recherche une expertise</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label" id="label-problem">Le constat</p>
+        <div class="problems-grid">
+          <div class="problem-card">
+            <p class="problem-who" id="problem-who-1">Organisations & acteurs santé</p>
+            <p class="problem-text" id="problem-text-1">Accéder à la bonne expertise au bon moment reste difficile. Les besoins évoluent vite — digital, IA, transformation, innovation — et les profils adaptés sont difficiles à identifier et à mobiliser.</p>
+          </div>
+          <div class="problem-card">
+            <p class="problem-who" id="problem-who-2">Professionnels & experts</p>
+            <p class="problem-text" id="problem-text-2">Mettre son expertise au service du secteur santé n'est pas toujours simple. Les opportunités manquent de visibilité et la valeur réelle de chaque profil est rarement bien reconnue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label" id="label-paths">Vous êtes ?</p>
+        <div class="paths-grid">
+          <a href="#rejoindre" class="path-card">
+            <span class="path-icon">🤝</span>
+            <p class="path-title" id="path-title-1">Professionnel expert</p>
+            <p class="path-desc" id="path-desc-1">Consultant indépendant, praticien, expert digital ou IA, patient expert, professionnel en poste... Vous avez une expertise à apporter au secteur santé.</p>
+            <span class="path-link" id="path-link-1">Rejoindre le réseau →</span>
+          </a>
+          <a href="#rejoindre" class="path-card">
+            <span class="path-icon">🏥</span>
+            <p class="path-title" id="path-title-2">Organisation de santé</p>
+            <p class="path-desc" id="path-desc-2">Établissement, structure médico-sociale, association, start-up santé, institution... Vous cherchez l'expertise adaptée à votre projet ou besoin.</p>
+            <span class="path-link" id="path-link-2">Soumettre un besoin →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-label" id="label-about">Notre approche</p>
+        <p class="mission-quote" id="mission-quote">Au service de la santé, par et pour ceux qui la font avancer.</p>
+        <p class="about-text" id="about-text">Healthcare Experts facilite des rencontres utiles entre ceux qui cherchent une expertise et ceux qui souhaitent la mettre au service du secteur — consultants, spécialistes du digital et de l'IA, praticiens, patients experts, professionnels en poste.</p>
+      </div>
+    </section>
+
+    <section class="form-section" id="rejoindre">
+      <div class="container">
+        <h2 class="form-title" id="form-title">Rejoignez les premiers membres</h2>
+        <p class="form-subtitle" id="form-subtitle">Que vous proposiez une expertise ou que vous recherchiez un profil, faites-nous signe.</p>
+        <iframe
+          class="tally-embed"
+          src="https://tally.so/embed/Y5pZ7z?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          title="Formulaire d'inscription Healthcare Experts">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="footer-text" id="footer-text">Basé en France · Ouvert à l'Europe</span>
+      <span class="footer-geo">🌍 <span id="footer-lang">FR · EN</span></span>
+    </div>
+  </footer>
+
+  <script>
+    const content = {
+      fr: {
+        eyebrow: "Réseau · Expertise · Santé",
+        heroTitle: "L'expertise santé dont vous avez besoin <em>existe</em>. Nous la rendons accessible.",
+        heroSub: "Un réseau de professionnels qui apportent leur expertise au secteur santé, connectés aux organisations qui ont besoin d'eux.",
+        ctaExpert: "Je propose mon expertise",
+        ctaBuyer: "Je recherche une expertise",
+        labelProblem: "Le constat",
+        problemWho1: "Organisations & acteurs santé",
+        problemText1: "Accéder à la bonne expertise au bon moment reste difficile. Les besoins évoluent vite — digital, IA, transformation, innovation — et les profils adaptés sont difficiles à identifier et à mobiliser.",
+        problemWho2: "Professionnels & experts",
+        problemText2: "Mettre son expertise au service du secteur santé n'est pas toujours simple. Les opportunités manquent de visibilité et la valeur réelle de chaque profil est rarement bien reconnue.",
+        labelPaths: "Vous êtes ?",
+        pathTitle1: "Professionnel expert",
+        pathDesc1: "Consultant indépendant, praticien, expert digital ou IA, patient expert, professionnel en poste... Vous avez une expertise à apporter au secteur santé.",
+        pathLink1: "Rejoindre le réseau →",
+        pathTitle2: "Organisation de santé",
+        pathDesc2: "Établissement, structure médico-sociale, association, start-up santé, institution... Vous cherchez l'expertise adaptée à votre projet ou besoin.",
+        pathLink2: "Soumettre un besoin →",
+        labelAbout: "Notre approche",
+        missionQuote: "Au service de la santé, par et pour ceux qui la font avancer.",
+        aboutText: "Healthcare Experts facilite des rencontres utiles entre ceux qui cherchent une expertise et ceux qui souhaitent la mettre au service du secteur — consultants, spécialistes du digital et de l'IA, praticiens, patients experts, professionnels en poste.",
+        formTitle: "Rejoignez les premiers membres",
+        formSubtitle: "Que vous proposiez une expertise ou que vous recherchiez un profil, faites-nous signe.",
+        footerText: "Basé en France · Ouvert à l'Europe",
+      },
+      en: {
+        eyebrow: "Network · Expertise · Health",
+        heroTitle: "The healthcare expertise you need <em>exists</em>. We make it accessible.",
+        heroSub: "A network of professionals bringing their expertise to the healthcare sector, connected to the organisations that need them.",
+        ctaExpert: "I offer my expertise",
+        ctaBuyer: "I'm looking for expertise",
+        labelProblem: "The challenge",
+        problemWho1: "Organisations & health actors",
+        problemText1: "Accessing the right expertise at the right time remains a challenge. Needs are evolving fast — digital, AI, transformation, innovation — and the right profiles are hard to find and mobilise.",
+        problemWho2: "Professionals & experts",
+        problemText2: "Contributing expertise to the healthcare sector is not always straightforward. Opportunities lack visibility and the real value of each profile is rarely well recognised.",
+        labelPaths: "Who are you?",
+        pathTitle1: "Expert professional",
+        pathDesc1: "Independent consultant, practitioner, digital or AI expert, patient expert, in-house professional... You have expertise to bring to the healthcare sector.",
+        pathLink1: "Join the network →",
+        pathTitle2: "Healthcare organisation",
+        pathDesc2: "Hospital, social care structure, association, health start-up, institution... You are looking for the right expertise for your project or need.",
+        pathLink2: "Submit a request →",
+        labelAbout: "Our approach",
+        missionQuote: "At the service of health, by and for those who move it forward.",
+        aboutText: "Healthcare Experts facilitates meaningful connections between those seeking expertise and those who wish to contribute it to the sector — consultants, digital and AI specialists, practitioners, patient experts, in-house professionals.",
+        formTitle: "Join the founding members",
+        formSubtitle: "Whether you offer expertise or are looking for the right profile, get in touch.",
+        footerText: "Based in France · Open to Europe",
+      }
+    };
+
+    function setLang(lang) {
+      const c = content[lang];
+      document.getElementById('eyebrow').textContent = c.eyebrow;
+      document.getElementById('hero-title').innerHTML = c.heroTitle;
+      document.getElementById('hero-sub').textContent = c.heroSub;
+      document.getElementById('cta-expert').textContent = c.ctaExpert;
+      document.getElementById('cta-buyer').textContent = c.ctaBuyer;
+      document.getElementById('label-problem').textContent = c.labelProblem;
+      document.getElementById('problem-who-1').textContent = c.problemWho1;
+      document.getElementById('problem-text-1').textContent = c.problemText1;
+      document.getElementById('problem-who-2').textContent = c.problemWho2;
+      document.getElementById('problem-text-2').textContent = c.problemText2;
+      document.getElementById('label-paths').textContent = c.labelPaths;
+      document.getElementById('path-title-1').textContent = c.pathTitle1;
+      document.getElementById('path-desc-1').textContent = c.pathDesc1;
+      document.getElementById('path-link-1').textContent = c.pathLink1;
+      document.getElementById('path-title-2').textContent = c.pathTitle2;
+      document.getElementById('path-desc-2').textContent = c.pathDesc2;
+      document.getElementById('path-link-2').textContent = c.pathLink2;
+      document.getElementById('label-about').textContent = c.labelAbout;
+      document.getElementById('mission-quote').textContent = c.missionQuote;
+      document.getElementById('about-text').textContent = c.aboutText;
+      document.getElementById('form-title').textContent = c.formTitle;
+      document.getElementById('form-subtitle').textContent = c.formSubtitle;
+      document.getElementById('footer-text').textContent = c.footerText;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+      document.documentElement.lang = lang;
+    }
+  </script>
+
+  <script src="https://tally.so/widgets/embed.js" async></script>
+
+</body>
+</html>
