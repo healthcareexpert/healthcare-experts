@@ -313,13 +313,47 @@
     .form-subtitle {
       font-size: 14px;
       color: var(--ink-secondary);
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
-    .tally-embed {
-      width: 100%;
-      border: none;
-      min-height: 320px;
+    /* CTA BLOC INSCRIPTION */
+    .signup-block {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .signup-block-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    .signup-block-text strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .signup-cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-large {
+      font-size: 15px;
+      padding: 15px 32px;
+    }
+
+    .signup-note {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: -8px;
     }
 
     /* FOOTER */
@@ -399,12 +433,14 @@
             <span class="path-icon">🤝</span>
             <p class="path-title" id="path-title-1">Professionnel expert</p>
             <p class="path-desc" id="path-desc-1">Consultant indépendant, praticien, expert digital ou IA, patient expert, professionnel en poste... Vous avez une expertise à apporter au secteur santé.</p>
+            <p style="font-size:13px; color:var(--accent); margin-bottom:16px;" id="path-mission-1">Accédez à des missions adaptées à votre profil.</p>
             <span class="path-link" id="path-link-1">Rejoindre le réseau →</span>
           </a>
           <a href="#rejoindre" class="path-card">
             <span class="path-icon">🏥</span>
             <p class="path-title" id="path-title-2">Organisation de santé</p>
             <p class="path-desc" id="path-desc-2">Établissement, structure médico-sociale, association, start-up santé, institution... Vous cherchez l'expertise adaptée à votre projet ou besoin.</p>
+            <p style="font-size:13px; color:var(--accent); margin-bottom:16px;" id="path-mission-2">Trouvez l'expert adapté à votre mission.</p>
             <span class="path-link" id="path-link-2">Soumettre un besoin →</span>
           </a>
         </div>
@@ -423,12 +459,22 @@
       <div class="container">
         <h2 class="form-title" id="form-title">Rejoignez les premiers membres</h2>
         <p class="form-subtitle" id="form-subtitle">Que vous proposiez une expertise ou que vous recherchiez un profil, faites-nous signe.</p>
-        <iframe
-          class="tally-embed"
-          src="https://tally.so/embed/Y5pZ7z?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-          loading="lazy"
-          title="Formulaire d'inscription Healthcare Experts">
-        </iframe>
+        <div class="signup-block">
+          <p class="signup-block-text" id="signup-block-text">
+            L'inscription prend <strong>moins de 2 minutes</strong>. Vous indiquez votre nom, votre email et votre profil — nous revenons vers vous pour la suite.
+          </p>
+          <div class="signup-cta-group">
+            <a
+              href="https://tally.so/r/Y5pZ7z"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn primary btn-large"
+              id="signup-btn">
+              S'inscrire →
+            </a>
+          </div>
+          <p class="signup-note" id="signup-note">Ouverture dans un nouvel onglet · Formulaire sécurisé</p>
+        </div>
       </div>
     </section>
   </main>
@@ -465,6 +511,9 @@
         aboutText: "Healthcare Experts facilite des rencontres utiles entre ceux qui cherchent une expertise et ceux qui souhaitent la mettre au service du secteur — consultants, spécialistes du digital et de l'IA, praticiens, patients experts, professionnels en poste.",
         formTitle: "Rejoignez les premiers membres",
         formSubtitle: "Que vous proposiez une expertise ou que vous recherchiez un profil, faites-nous signe.",
+        signupBlockText: "L'inscription prend <strong>moins de 2 minutes</strong>. Vous indiquez votre nom, votre email et votre profil — nous revenons vers vous pour la suite.",
+        signupBtn: "S'inscrire →",
+        signupNote: "Ouverture dans un nouvel onglet · Formulaire sécurisé",
         footerText: "Basé en France · Ouvert à l'Europe",
       },
       en: {
@@ -490,6 +539,9 @@
         aboutText: "Healthcare Experts facilitates meaningful connections between those seeking expertise and those who wish to contribute it to the sector — consultants, digital and AI specialists, practitioners, patient experts, in-house professionals.",
         formTitle: "Join the founding members",
         formSubtitle: "Whether you offer expertise or are looking for the right profile, get in touch.",
+        signupBlockText: "Registration takes <strong>less than 2 minutes</strong>. You share your name, email and profile — we'll be in touch from there.",
+        signupBtn: "Register →",
+        signupNote: "Opens in a new tab · Secure form",
         footerText: "Based in France · Open to Europe",
       }
     };
@@ -518,6 +570,9 @@
       document.getElementById('about-text').textContent = c.aboutText;
       document.getElementById('form-title').textContent = c.formTitle;
       document.getElementById('form-subtitle').textContent = c.formSubtitle;
+      document.getElementById('signup-block-text').innerHTML = c.signupBlockText;
+      document.getElementById('signup-btn').textContent = c.signupBtn;
+      document.getElementById('signup-note').textContent = c.signupNote;
       document.getElementById('footer-text').textContent = c.footerText;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
@@ -525,7 +580,7 @@
     }
   </script>
 
-  <script src="https://tally.so/widgets/embed.js" async></script>
-
 </body>
 </html>
+
+ 
